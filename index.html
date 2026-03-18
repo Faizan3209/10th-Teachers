@@ -1,485 +1,606 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Last Day Tribute — Our Beloved Teachers 💛</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"/>
 <style>
-  :root {
-    --gold: #f0c040;
-    --gold2: #e09b20;
-    --deep: #0d0a1a;
-    --card-bg: rgba(255,255,255,0.05);
-    --cream: #fff8e7;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--deep);
-    color: var(--cream);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
-    min-height: 100vh;
-  }
+/* ══════════════════════════════════════════
+   ROOT & RESET
+══════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#070510;
+  --gold:#f0c040;
+  --gold2:#c98f1a;
+  --cream:#fff8e7;
+  --radius:20px;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
 
-  /* STARS */
-  #stars-canvas {
-    position: fixed; top:0; left:0;
-    width:100%; height:100%;
-    pointer-events:none; z-index:0;
-  }
+/* ══════════════════════════════════════════
+   CANVAS BACKGROUND
+══════════════════════════════════════════ */
+#bg-canvas{
+  position:fixed;inset:0;
+  width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
 
-  /* PARTICLES */
-  .particle {
-    position: fixed; border-radius:50%;
-    pointer-events:none; z-index:0;
-    animation: floatUp linear infinite; opacity:0;
-  }
-  @keyframes floatUp {
-    0%   { transform:translateY(100vh) scale(0); opacity:0; }
-    10%  { opacity:0.7; }
-    90%  { opacity:0.3; }
-    100% { transform:translateY(-10vh) scale(1.2); opacity:0; }
-  }
+/* ══════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════ */
+header{
+  position:relative;z-index:10;
+  text-align:center;
+  padding:70px 20px 50px;
+}
+.badge{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#07050f;font-size:.7rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:7px 20px;border-radius:50px;
+  margin-bottom:24px;
+  opacity:0;animation:fadeUp .7s ease .1s forwards;
+}
+.main-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,6vw,5rem);
+  font-weight:900;line-height:1.05;
+  background:linear-gradient(135deg,#fff 20%,var(--gold) 60%,#ffe88a 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  opacity:0;animation:fadeUp .8s ease .25s forwards;
+}
+.sub-title{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1rem,2.5vw,1.55rem);
+  color:var(--gold);margin-top:10px;
+  opacity:0;animation:fadeUp .8s ease .4s forwards;
+}
+.emoji-row{
+  font-size:1.6rem;letter-spacing:10px;margin-top:14px;
+  opacity:0;animation:fadeUp .8s ease .55s forwards;
+}
+.divider{
+  width:0;height:2px;margin:26px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:expand .9s ease .8s forwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes expand{to{width:130px}}
 
-  /* HEADER */
-  header {
-    position:relative; z-index:10;
-    text-align:center; padding:80px 20px 55px;
-  }
-  .header-badge {
-    display:inline-block;
-    background:linear-gradient(135deg,var(--gold),var(--gold2));
-    color:#0d0a1a; font-size:0.72rem; font-weight:600;
-    letter-spacing:3px; text-transform:uppercase;
-    padding:8px 22px; border-radius:50px; margin-bottom:26px;
-    animation:pop 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
-  }
-  @keyframes pop {
-    from { transform:scale(0) rotate(-5deg); opacity:0; }
-    to   { transform:scale(1); opacity:1; }
-  }
-  .header-title {
-    font-family:'Playfair Display',serif;
-    font-size:clamp(2.6rem,7vw,5.5rem); font-weight:900; line-height:1.05;
-    background:linear-gradient(135deg,#fff 30%,var(--gold) 70%,#fff9c4 100%);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-    filter:drop-shadow(0 0 40px rgba(240,192,64,0.3));
-    animation:rise 1s ease both 0.2s;
-  }
-  .header-sub {
-    font-family:'Dancing Script',cursive;
-    font-size:clamp(1.1rem,2.5vw,1.7rem); color:var(--gold);
-    margin-top:12px; animation:rise 1s ease both 0.4s;
-  }
-  .header-emoji-row {
-    font-size:1.8rem; margin-top:16px; letter-spacing:8px;
-    animation:rise 1s ease both 0.6s;
-  }
-  @keyframes rise {
-    from { opacity:0; transform:translateY(35px); }
-    to   { opacity:1; transform:translateY(0); }
-  }
-  .divider {
-    width:120px; height:3px; margin:28px auto 0;
-    background:linear-gradient(90deg,transparent,var(--gold),transparent);
-    animation:expand 1.2s ease both 0.8s; transform-origin:center;
-  }
-  @keyframes expand {
-    from { transform:scaleX(0); opacity:0; }
-    to   { transform:scaleX(1); opacity:1; }
-  }
+/* ══════════════════════════════════════════
+   SUBTITLE COUNT
+══════════════════════════════════════════ */
+.subtitle-count{
+  position:relative;z-index:10;
+  text-align:center;padding:0 20px 6px;
+  font-size:.8rem;color:rgba(255,255,255,.3);letter-spacing:1px;
+  opacity:0;animation:fadeUp .7s ease 1s forwards;
+}
+.subtitle-count b{color:var(--gold);}
 
-  /* COUNT */
-  .count-banner {
-    position:relative; z-index:10; text-align:center;
-    padding:0 20px 8px; font-size:0.83rem;
-    color:rgba(255,255,255,0.35); letter-spacing:1px;
-  }
-  .count-banner span { color:var(--gold); font-weight:600; }
+/* ══════════════════════════════════════════
+   TEACHER GRID (category list)
+══════════════════════════════════════════ */
+.teachers-wrap{
+  position:relative;z-index:10;
+  max-width:860px;margin:40px auto 80px;
+  padding:0 20px;
+  display:flex;flex-direction:column;gap:18px;
+}
 
-  /* GRID */
-  .grid-container {
-    position:relative; z-index:10;
-    max-width:1200px; margin:0 auto;
-    padding:38px 24px 80px;
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
-    gap:30px;
-  }
+/* ══════════════════════════════════════════
+   TEACHER CARD (accordion)
+══════════════════════════════════════════ */
+.t-card{
+  border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(14px);
+  overflow:hidden;
+  /* reveal on scroll */
+  opacity:0;transform:translateY(40px);
+  transition:opacity .55s ease,transform .55s ease,
+             border-color .35s ease,box-shadow .35s ease;
+}
+.t-card.in-view{opacity:1;transform:translateY(0);}
+.t-card.open{
+  border-color:var(--ac);
+  box-shadow:0 8px 50px color-mix(in srgb,var(--ac) 25%,transparent);
+}
 
-  /* CARD */
-  .card {
-    background:var(--card-bg);
-    border:1px solid rgba(255,255,255,0.07);
-    border-radius:24px; padding:34px 28px 30px;
-    position:relative; overflow:hidden;
-    backdrop-filter:blur(12px);
-    transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),
-               box-shadow 0.4s ease, border-color 0.4s ease;
-    opacity:0; transform:translateY(60px); cursor:pointer;
-  }
-  .card.visible { animation:cardIn 0.7s cubic-bezier(0.34,1.2,0.64,1) forwards; }
-  @keyframes cardIn { to { opacity:1; transform:translateY(0); } }
-  .card:hover {
-    transform:translateY(-10px) scale(1.02);
-    border-color:var(--accent-color,var(--gold));
-    box-shadow:0 20px 60px var(--accent-glow,rgba(240,192,64,0.2)),
-               0 0 0 1px var(--accent-color,var(--gold));
-  }
-  .card::before {
-    content:''; position:absolute; inset:0;
-    background:linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 60%);
-    border-radius:24px; opacity:0; transition:opacity 0.4s;
-  }
-  .card:hover::before { opacity:1; }
+/* ── HEADER ROW (always visible) ── */
+.t-header{
+  display:flex;align-items:center;gap:16px;
+  padding:20px 24px;cursor:pointer;
+  user-select:none;
+  transition:background .25s;
+}
+.t-header:hover{background:rgba(255,255,255,.04);}
 
-  /* GLOW ORB */
-  .card-glow {
-    position:absolute; width:200px; height:200px; border-radius:50%;
-    top:-60px; right:-60px; filter:blur(60px);
-    opacity:0.22; pointer-events:none; transition:opacity 0.4s;
-    background:var(--accent-color,var(--gold));
-  }
-  .card:hover .card-glow { opacity:0.45; }
+.t-avatar{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;
+  background:color-mix(in srgb,var(--ac) 18%,transparent);
+  border:2px solid color-mix(in srgb,var(--ac) 35%,transparent);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.t-card.open .t-avatar{transform:rotate(10deg) scale(1.08);}
 
-  /* SUBJECT TAG */
-  .subject-tag {
-    display:inline-flex; align-items:center; gap:6px;
-    font-size:0.68rem; font-weight:600; letter-spacing:2.5px;
-    text-transform:uppercase; padding:5px 14px; border-radius:50px;
-    margin-bottom:18px; position:relative; z-index:1;
-    background:rgba(255,255,255,0.06);
-    border:1px solid rgba(255,255,255,0.12);
-    color:rgba(255,255,255,0.7);
-    transition:background 0.3s, color 0.3s, border-color 0.3s;
-  }
-  .card:hover .subject-tag {
-    background:rgba(var(--accent-rgb,240,192,64),0.15);
-    color:var(--accent-color,var(--gold));
-    border-color:var(--accent-color,var(--gold));
-  }
+.t-meta{flex:1;min-width:0;}
+.t-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;font-weight:700;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.t-subject{
+  font-size:.75rem;font-weight:500;
+  color:var(--ac);margin-top:3px;letter-spacing:.5px;
+}
 
-  /* AVATAR */
-  .avatar {
-    width:70px; height:70px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    font-size:2rem; margin-bottom:16px; position:relative; z-index:1;
-    border:2.5px solid rgba(255,255,255,0.12);
-    background:rgba(255,255,255,0.05);
-    animation:pulse 3s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%,100% { box-shadow:0 0 0 0 rgba(240,192,64,0.3); }
-    50%      { box-shadow:0 0 0 12px rgba(240,192,64,0); }
-  }
-  .card:hover .avatar { animation:spin3d 0.7s ease; }
-  @keyframes spin3d {
-    from { transform:rotateY(0deg); }
-    to   { transform:rotateY(360deg); }
-  }
+.t-tag{
+  font-size:.65rem;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;padding:4px 12px;border-radius:50px;
+  white-space:nowrap;flex-shrink:0;
+  background:color-mix(in srgb,var(--ac) 15%,transparent);
+  color:var(--ac);
+  border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);
+}
 
-  .teacher-name {
-    font-family:'Playfair Display',serif;
-    font-size:1.45rem; font-weight:700; color:#fff;
-    margin-bottom:5px; position:relative; z-index:1;
-  }
-  .subject-label {
-    font-size:0.8rem; font-weight:500;
-    color:rgba(255,255,255,0.45); margin-bottom:18px;
-    position:relative; z-index:1; letter-spacing:0.4px;
-  }
+.t-chevron{
+  margin-left:8px;font-size:1rem;flex-shrink:0;
+  color:rgba(255,255,255,.35);
+  transition:transform .35s cubic-bezier(.34,1.2,.64,1),color .25s;
+}
+.t-card.open .t-chevron{transform:rotate(180deg);color:var(--ac);}
 
-  /* NOTE */
-  .note-box {
-    background:rgba(255,255,255,0.04);
-    border-left:3px solid var(--accent-color,var(--gold));
-    border-radius:0 12px 12px 0; padding:13px 15px;
-    font-size:0.88rem; line-height:1.75;
-    color:rgba(255,255,255,0.8);
-    position:relative; z-index:1; font-style:italic;
-  }
-  .quote-icon {
-    font-size:1.7rem; line-height:1; margin-bottom:5px;
-    opacity:0.4; display:block;
-  }
+/* ── BODY (collapsible) ── */
+.t-body{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1);
+}
+.t-card.open .t-body{grid-template-rows:1fr;}
+.t-body-inner{
+  overflow:hidden;
+}
 
-  /* STARS */
-  .stars {
-    margin-top:16px; font-size:1rem; letter-spacing:3px;
-    position:relative; z-index:1;
-    color:var(--accent-color,var(--gold));
-    animation:starsGlow 2s ease-in-out infinite 1s;
-  }
-  @keyframes starsGlow {
-    0%,100% { letter-spacing:3px; }
-    50%      { letter-spacing:5px; }
-  }
+.t-content{
+  padding:0 24px 24px;
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:20px;
+  animation:none;
+}
+.t-card.open .t-content{animation:contentFade .4s ease .15s both;}
+@keyframes contentFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-  /* FOOTER */
-  footer {
-    position:relative; z-index:10; text-align:center;
-    padding:50px 20px 60px;
-    border-top:1px solid rgba(255,255,255,0.06);
-  }
-  .footer-title {
-    font-family:'Dancing Script',cursive;
-    font-size:clamp(1.5rem,4vw,2.6rem); color:var(--gold); margin-bottom:12px;
-  }
-  .footer-msg {
-    font-size:0.88rem; color:rgba(255,255,255,0.38);
-    max-width:430px; margin:0 auto; line-height:1.9;
-  }
-  .footer-heart {
-    font-size:2.2rem; margin-top:20px; display:block;
-    animation:heartbeat 1.5s ease-in-out infinite;
-  }
-  @keyframes heartbeat {
-    0%,100% { transform:scale(1); }
-    14%     { transform:scale(1.35); }
-    28%     { transform:scale(1); }
-    42%     { transform:scale(1.2); }
-    56%     { transform:scale(1); }
-  }
+/* NOTE BLOCK */
+.note{
+  border-left:3px solid var(--ac);
+  border-radius:0 12px 12px 0;
+  background:rgba(255,255,255,.04);
+  padding:14px 16px;
+  font-size:.9rem;line-height:1.8;
+  color:rgba(255,255,255,.82);
+  font-style:italic;
+}
+.note .ql{
+  font-size:1.8rem;line-height:1;
+  opacity:.35;display:block;margin-bottom:4px;
+}
 
-  /* CONFETTI */
-  .cf {
-    position:fixed; pointer-events:none; z-index:9999;
-    border-radius:2px; animation:cfFall 1.8s ease forwards;
-  }
-  @keyframes cfFall {
-    0%   { opacity:1; }
-    100% { transform:translateY(100vh) rotate(720deg); opacity:0; }
-  }
+/* STARS */
+.t-stars{
+  margin-top:14px;font-size:1rem;letter-spacing:4px;
+  color:var(--ac);
+}
 
-  /* SCROLL TOP */
-  #scrollTop {
-    position:fixed; bottom:28px; right:28px;
-    width:46px; height:46px; background:var(--gold);
-    color:var(--deep); border:none; border-radius:50%;
-    font-size:1.2rem; cursor:pointer; z-index:999;
-    display:none; align-items:center; justify-content:center;
-    box-shadow:0 4px 20px rgba(240,192,64,0.4);
-    transition:transform 0.3s, box-shadow 0.3s;
-  }
-  #scrollTop:hover { transform:translateY(-4px) scale(1.1); box-shadow:0 8px 30px rgba(240,192,64,0.6); }
-  #scrollTop.show { display:flex; }
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{
+  position:relative;z-index:10;
+  text-align:center;padding:48px 20px 60px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.ft-title{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.4rem,3.5vw,2.4rem);
+  color:var(--gold);margin-bottom:10px;
+}
+.ft-msg{
+  font-size:.85rem;color:rgba(255,255,255,.35);
+  max-width:400px;margin:0 auto;line-height:1.9;
+}
+.ft-heart{
+  font-size:2rem;margin-top:18px;display:inline-block;
+  animation:hb 1.5s ease-in-out infinite;
+}
+@keyframes hb{
+  0%,100%{transform:scale(1);}
+  14%{transform:scale(1.35);}
+  28%{transform:scale(1);}
+  42%{transform:scale(1.2);}
+}
 
-  @media(max-width:600px){
-    .grid-container { grid-template-columns:1fr; gap:18px; }
-    .card { padding:26px 20px 22px; }
-  }
+/* ══════════════════════════════════════════
+   CONFETTI
+══════════════════════════════════════════ */
+.cf{
+  position:fixed;pointer-events:none;z-index:9999;
+  animation:cfDrop 1.6s ease forwards;
+}
+@keyframes cfDrop{
+  0%{opacity:1;}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0;}
+}
+
+/* ══════════════════════════════════════════
+   SCROLL TOP
+══════════════════════════════════════════ */
+#scrollTop{
+  position:fixed;bottom:26px;right:26px;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--gold);color:#07050f;
+  border:none;font-size:1.2rem;cursor:pointer;
+  z-index:999;display:none;align-items:center;justify-content:center;
+  box-shadow:0 4px 18px rgba(240,192,64,.4);
+  transition:transform .25s,box-shadow .25s;
+}
+#scrollTop.show{display:flex;}
+#scrollTop:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 8px 28px rgba(240,192,64,.55);}
+
+/* responsive */
+@media(max-width:560px){
+  .t-header{padding:16px 16px;}
+  .t-content{padding:16px 16px;}
+  .t-tag{display:none;}
+}
 </style>
 </head>
 <body>
 
-<canvas id="stars-canvas"></canvas>
+<canvas id="bg-canvas"></canvas>
 
+<!-- ═══ HEADER ═══ -->
 <header>
-  <div class="header-badge">🎓 Last Day Special Tribute</div>
-  <h1 class="header-title">Our Amazing Teachers</h1>
-  <p class="header-sub">Thank you for every lesson, every smile, every memory 💛</p>
-  <div class="header-emoji-row">📚 ✨ 🌸 🏫 🌟</div>
+  <div class="badge">🎓 Last Day Special Tribute</div>
+  <h1 class="main-title">Our Amazing Teachers</h1>
+  <p class="sub-title">Thank you for every lesson, every smile, every memory 💛</p>
+  <div class="emoji-row">📚 ✨ 🌸 🏫 🌟</div>
   <div class="divider"></div>
 </header>
 
-<div class="count-banner">Honoring <span>7 Incredible Teachers</span> who shaped our journey ✨</div>
+<p class="subtitle-count">Honoring <b>7 Incredible Teachers</b> — Click a card to read the message ✨</p>
 
-<div class="grid-container" id="grid">
+<!-- ═══ TEACHERS ═══ -->
+<div class="teachers-wrap">
 
-  <div class="card" style="--accent-color:#60c0ff;--accent-glow:rgba(96,192,255,0.2);--accent-rgb:96,192,255;" data-delay="0">
-    <div class="card-glow"></div>
-    <div class="subject-tag">⚗️ Chemistry</div>
-    <div class="avatar">👩‍🔬</div>
-    <div class="teacher-name">Mam Sadia</div>
-    <div class="subject-label">Chemistry Teacher</div>
-    <div class="note-box">
-      <span class="quote-icon">"</span>
-      Hum Aap se pre-9th se parh rahe hain — aur hamri class ki favourite teacher thin! 🌟 Bohat maza aaya Aap ke saath. Yaadon mein hamesha rahein gi!
+  <!-- 1. Chemistry -->
+  <div class="t-card" style="--ac:#60c0ff" data-i="0">
+    <div class="t-header">
+      <div class="t-avatar">👩‍🔬</div>
+      <div class="t-meta">
+        <div class="t-name">Mam Sadia</div>
+        <div class="t-subject">⚗️ Chemistry</div>
+      </div>
+      <div class="t-tag">Chemistry</div>
+      <div class="t-chevron">▾</div>
     </div>
-    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <div class="t-body"><div class="t-body-inner">
+      <div class="t-content">
+        <div class="note">
+          <span class="ql">"</span>
+          Hum Aap se pre-9th se parh rahe hain — aur hamri class ki favourite teacher thin! 🌟
+          Har lecture mein kuch naya seekhne ko milta tha. Bohat maza aaya Aap ke saath. Yaadon mein hamesha rahein gi!
+        </div>
+        <div class="t-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div></div>
   </div>
 
-  <div class="card" style="--accent-color:#a78bfa;--accent-glow:rgba(167,139,250,0.2);--accent-rgb:167,139,250;" data-delay="100">
-    <div class="card-glow"></div>
-    <div class="subject-tag">📖 English</div>
-    <div class="avatar">👩‍💼</div>
-    <div class="teacher-name">Mam Maryam</div>
-    <div class="subject-label">English Teacher</div>
-    <div class="note-box">
-      <span class="quote-icon">"</span>
-      Aap se zyada to nahi parha — lekin jitna waqt parha, maza aaya! Bahut friendly aur caring behaviour tha. 💜 Miss karein ge Aap ko!
+  <!-- 2. English -->
+  <div class="t-card" style="--ac:#a78bfa" data-i="1">
+    <div class="t-header">
+      <div class="t-avatar">👩‍💼</div>
+      <div class="t-meta">
+        <div class="t-name">Mam Maryam</div>
+        <div class="t-subject">📖 English</div>
+      </div>
+      <div class="t-tag">English</div>
+      <div class="t-chevron">▾</div>
     </div>
-    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <div class="t-body"><div class="t-body-inner">
+      <div class="t-content">
+        <div class="note">
+          <span class="ql">"</span>
+          Aap se zyada to nahi parha — lekin jitna waqt parha, bohat maza aaya! 💜
+          Bahut friendly aur caring behaviour tha. Har waqt encourage kiya. Miss karein ge Aap ko!
+        </div>
+        <div class="t-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div></div>
   </div>
 
-  <div class="card" style="--accent-color:#34d399;--accent-glow:rgba(52,211,153,0.2);--accent-rgb:52,211,153;" data-delay="200">
-    <div class="card-glow"></div>
-    <div class="subject-tag">💻 Computer Science</div>
-    <div class="avatar">👩‍💻</div>
-    <div class="teacher-name">Mam Tayba</div>
-    <div class="subject-label">Computer Teacher</div>
-    <div class="note-box">
-      <span class="quote-icon">"</span>
-      Aap ki class mein bohat maza aata tha — hum haste rehte the! 😂 Poore school mein koi fix class nahi mili — phir bhi favorite teacher! 💚
+  <!-- 3. Computer -->
+  <div class="t-card" style="--ac:#34d399" data-i="2">
+    <div class="t-header">
+      <div class="t-avatar">👩‍💻</div>
+      <div class="t-meta">
+        <div class="t-name">Mam Tayba</div>
+        <div class="t-subject">💻 Computer Science</div>
+      </div>
+      <div class="t-tag">Computer</div>
+      <div class="t-chevron">▾</div>
     </div>
-    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <div class="t-body"><div class="t-body-inner">
+      <div class="t-content">
+        <div class="note">
+          <span class="ql">"</span>
+          Aap ki class mein bohat maza aata tha — hum haste rehte the! 😂
+          Poore school mein koi fix class nahi mili phir bhi Aap favourite teacher rahi. 💚 Shukriya Mam!
+        </div>
+        <div class="t-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div></div>
   </div>
 
-  <div class="card" style="--accent-color:#86efac;--accent-glow:rgba(134,239,172,0.2);--accent-rgb:134,239,172;" data-delay="300">
-    <div class="card-glow"></div>
-    <div class="subject-tag">🌿 Biology</div>
-    <div class="avatar">🔬</div>
-    <div class="teacher-name">Mam Mewish</div>
-    <div class="subject-label">Biology Teacher</div>
-    <div class="note-box">
-      <span class="quote-icon">"</span>
-      Hum ne seedha Aap se nahi parha — lekin jab Computer teacher nahi hote the, Aap ke lectures mein bohat maza aata tha! 🌱 Shukriya!
+  <!-- 4. Biology -->
+  <div class="t-card" style="--ac:#86efac" data-i="3">
+    <div class="t-header">
+      <div class="t-avatar">🔬</div>
+      <div class="t-meta">
+        <div class="t-name">Mam Mewish</div>
+        <div class="t-subject">🌿 Biology</div>
+      </div>
+      <div class="t-tag">Biology</div>
+      <div class="t-chevron">▾</div>
     </div>
-    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <div class="t-body"><div class="t-body-inner">
+      <div class="t-content">
+        <div class="note">
+          <span class="ql">"</span>
+          Hum ne seedha Aap se nahi parha — lekin jab Computer teacher nahi hote the,
+          Aap ke lectures mein bohat maza aata tha! 🌱 Aap ka andaaz bohat dilchasp tha. Shukriya Mam!
+        </div>
+        <div class="t-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div></div>
   </div>
 
-  <div class="card" style="--accent-color:#fb923c;--accent-glow:rgba(251,146,60,0.2);--accent-rgb:251,146,60;" data-delay="400">
-    <div class="card-glow"></div>
-    <div class="subject-tag">⚡ Physics</div>
-    <div class="avatar">🔭</div>
-    <div class="teacher-name">Mam Benish</div>
-    <div class="subject-label">Physics Teacher</div>
-    <div class="note-box">
-      <span class="quote-icon">"</span>
-      Physics parh ke hi maza aaya — aur yeh sirf Aap ki wajah se tha! 🔥 BTW bohat achi teacher thin. Shukriya for everything!
+  <!-- 5. Physics -->
+  <div class="t-card" style="--ac:#fb923c" data-i="4">
+    <div class="t-header">
+      <div class="t-avatar">🔭</div>
+      <div class="t-meta">
+        <div class="t-name">Mam Benish</div>
+        <div class="t-subject">⚡ Physics</div>
+      </div>
+      <div class="t-tag">Physics</div>
+      <div class="t-chevron">▾</div>
     </div>
-    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <div class="t-body"><div class="t-body-inner">
+      <div class="t-content">
+        <div class="note">
+          <span class="ql">"</span>
+          Physics parh ke hi maza aaya — aur yeh sirf Aap ki wajah se tha! 🔥
+          BTW bohat achi teacher thin. Aap ne mushkil concepts bhi aasan bana diye. Shukriya for everything!
+        </div>
+        <div class="t-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div></div>
   </div>
 
-  <div class="card" style="--accent-color:#f472b6;--accent-glow:rgba(244,114,182,0.2);--accent-rgb:244,114,182;" data-delay="500">
-    <div class="card-glow"></div>
-    <div class="subject-tag">🖊️ Urdu</div>
-    <div class="avatar">📝</div>
-    <div class="teacher-name">Mam Urdu</div>
-    <div class="subject-label">Urdu Teacher</div>
-    <div class="note-box">
-      <span class="quote-icon">"</span>
-      Aap se thoda dar bhi lagta tha 😅 — hath paon na tor dein! Lekin last mein bohat maza bhi aaya! Dono cheezein ek saath! 💕
+  <!-- 6. Urdu -->
+  <div class="t-card" style="--ac:#f472b6" data-i="5">
+    <div class="t-header">
+      <div class="t-avatar">📝</div>
+      <div class="t-meta">
+        <div class="t-name">Mam Urdu</div>
+        <div class="t-subject">🖊️ Urdu</div>
+      </div>
+      <div class="t-tag">Urdu</div>
+      <div class="t-chevron">▾</div>
     </div>
-    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <div class="t-body"><div class="t-body-inner">
+      <div class="t-content">
+        <div class="note">
+          <span class="ql">"</span>
+          Aap se thoda dar bhi lagta tha 😅 — hath paon na tor dein!
+          Lekin aakhir mein bohat maza bhi aaya. Dono cheezein ek saath! 💕 Aap ki strictness ne hamen behtar banaya!
+        </div>
+        <div class="t-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div></div>
   </div>
 
-  <div class="card" style="--accent-color:#f0c040;--accent-glow:rgba(240,192,64,0.2);--accent-rgb:240,192,64;" data-delay="600">
-    <div class="card-glow"></div>
-    <div class="subject-tag">🕌 Tarjma-Tul-Quran</div>
-    <div class="avatar">🌙</div>
-    <div class="teacher-name">Mam Sana</div>
-    <div class="subject-label">Tarjma-Tul-Quran Teacher</div>
-    <div class="note-box">
-      <span class="quote-icon">"</span>
-      Best teacher ever! 🤍 I dont Know How I explain about You — You are GEM for me ✨ Can't forget anything about you at any cost
+  <!-- 7. Quran (English note) -->
+  <div class="t-card" style="--ac:#f0c040" data-i="6">
+    <div class="t-header">
+      <div class="t-avatar">🌙</div>
+      <div class="t-meta">
+        <div class="t-name">Mam Sana</div>
+        <div class="t-subject">🕌 Tarjma-Tul-Quran</div>
+      </div>
+      <div class="t-tag">Quran</div>
+      <div class="t-chevron">▾</div>
     </div>
-    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <div class="t-body"><div class="t-body-inner">
+      <div class="t-content">
+        <div class="note">
+          <span class="ql">"</span>
+          Best teacher ever! 🤍 I don't know how to explain about you — You are a GEM for me. ✨ Can't forget anything about you at any cost.
+        </div>
+        <div class="t-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div></div>
   </div>
 
-</div>
+</div><!-- /teachers-wrap -->
 
+<!-- ═══ FOOTER ═══ -->
 <footer>
-  <p class="footer-title">Farewell & Thank You, Our Dear Teachers 🌸</p>
-  <p class="footer-msg">
-    .<br>
+  <p class="ft-title">Farewell & Thank You, Our Dear Teachers 🌸</p>
+  <p class="ft-msg">
+    Every lesson you taught, every moment you cared — it lives forever in our hearts.<br>
     Aap hamesha hamare dil mein rahein ge. 💛
   </p>
-  <span class="footer-heart">❤️</span>
+  <span class="ft-heart">❤️</span>
 </footer>
 
-<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button id="scrollTop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
+<!-- ═══ SCRIPT ═══ -->
 <script>
-/* ── STARS ── */
-const canvas = document.getElementById('stars-canvas');
-const ctx = canvas.getContext('2d');
-function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
-resize(); window.addEventListener('resize',resize);
+/* ── CANVAS: stars + gentle nebula ── */
+(function(){
+  const c=document.getElementById('bg-canvas');
+  const cx=c.getContext('2d');
+  function size(){c.width=innerWidth;c.height=innerHeight;}
+  size(); window.addEventListener('resize',size);
 
-const stars=[];
-for(let i=0;i<200;i++) stars.push({
-  x:Math.random()*window.innerWidth, y:Math.random()*window.innerHeight,
-  r:Math.random()*1.4+0.3, speed:Math.random()*0.004+0.002, phase:Math.random()*Math.PI*2
-});
-function drawStars(t){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  stars.forEach(s=>{
-    const a=0.25+0.55*Math.abs(Math.sin(s.phase+t*s.speed));
-    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(255,248,220,${a})`; ctx.fill();
+  // stars
+  const S=[];
+  for(let i=0;i<160;i++) S.push({
+    x:Math.random(),y:Math.random(),
+    r:.3+Math.random()*1.2,
+    ph:Math.random()*Math.PI*2,
+    sp:.0015+Math.random()*.003
   });
-  requestAnimationFrame(drawStars);
-}
-requestAnimationFrame(drawStars);
 
-/* ── PARTICLES ── */
-const pcols=['#f0c040','#a78bfa','#60c0ff','#34d399','#fb923c','#f472b6','#86efac'];
-for(let i=0;i<24;i++){
-  const p=document.createElement('div');
-  p.className='particle';
-  const sz=Math.random()*8+3;
-  Object.assign(p.style,{
-    width:sz+'px', height:sz+'px',
-    background:pcols[Math.floor(Math.random()*pcols.length)],
-    left:Math.random()*100+'vw',
-    animationDuration:(7+Math.random()*10)+'s',
-    animationDelay:(Math.random()*9)+'s',
-    borderRadius:Math.random()>0.5?'50%':'3px'
-  });
-  document.body.appendChild(p);
-}
+  function draw(t){
+    cx.clearRect(0,0,c.width,c.height);
+    // soft nebula orbs
+    const orbs=[
+      {x:.18,y:.25,col:'rgba(80,40,160,.13)',r:.38},
+      {x:.78,y:.6, col:'rgba(240,160,40,.09)',r:.32},
+      {x:.5, y:.85,col:'rgba(60,180,120,.08)',r:.28},
+    ];
+    orbs.forEach(o=>{
+      const g=cx.createRadialGradient(
+        o.x*c.width,o.y*c.height,0,
+        o.x*c.width,o.y*c.height,o.r*Math.min(c.width,c.height)
+      );
+      g.addColorStop(0,o.col);
+      g.addColorStop(1,'transparent');
+      cx.fillStyle=g;
+      cx.fillRect(0,0,c.width,c.height);
+    });
+    // stars
+    S.forEach(s=>{
+      const a=.2+.65*Math.abs(Math.sin(s.ph+t*s.sp));
+      cx.beginPath();
+      cx.arc(s.x*c.width,s.y*c.height,s.r,0,Math.PI*2);
+      cx.fillStyle=`rgba(255,248,220,${a})`;
+      cx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
 
-/* ── CARD REVEAL ── */
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      const d=parseInt(e.target.dataset.delay)||0;
-      setTimeout(()=>e.target.classList.add('visible'),d);
-      observer.unobserve(e.target);
+/* ── FLOATING PARTICLES ── */
+(function(){
+  const cols=['#f0c040','#a78bfa','#60c0ff','#34d399','#fb923c','#f472b6'];
+  for(let i=0;i<18;i++){
+    const el=document.createElement('div');
+    const sz=3+Math.random()*7;
+    el.style.cssText=`
+      position:fixed;border-radius:${Math.random()>.5?'50%':'3px'};
+      pointer-events:none;z-index:1;
+      width:${sz}px;height:${sz}px;
+      background:${cols[i%cols.length]};
+      left:${Math.random()*100}vw;
+      opacity:0;
+      animation:floatUp ${8+Math.random()*10}s linear ${Math.random()*10}s infinite;
+    `;
+    document.body.appendChild(el);
+  }
+  // inject keyframe
+  const st=document.createElement('style');
+  st.textContent=`
+    @keyframes floatUp{
+      0%{transform:translateY(100vh) scale(0);opacity:0;}
+      8%{opacity:.6;}
+      92%{opacity:.3;}
+      100%{transform:translateY(-8vh) scale(1.1);opacity:0;}
+    }`;
+  document.head.appendChild(st);
+})();
+
+/* ── ACCORDION ── */
+document.querySelectorAll('.t-card').forEach((card,idx)=>{
+  const header=card.querySelector('.t-header');
+  header.addEventListener('click',()=>{
+    const isOpen=card.classList.contains('open');
+    // close all
+    document.querySelectorAll('.t-card.open').forEach(c=>c.classList.remove('open'));
+    // open clicked if was closed
+    if(!isOpen){
+      card.classList.add('open');
+      // small confetti burst
+      const rect=header.getBoundingClientRect();
+      burst(rect.left+rect.width/2, rect.top+rect.height/2, 18);
     }
   });
-},{threshold:0.1});
-document.querySelectorAll('.card').forEach(c=>observer.observe(c));
-
-/* ── CONFETTI ON CLICK ── */
-function confetti(cx,cy){
-  const cols=['#f0c040','#a78bfa','#60c0ff','#34d399','#fb923c','#f472b6','#fff'];
-  for(let i=0;i<35;i++){
-    const el=document.createElement('div');
-    el.className='cf';
-    const angle=Math.random()*360, dist=80+Math.random()*130;
-    const tx=Math.cos(angle*Math.PI/180)*dist;
-    const ty=Math.sin(angle*Math.PI/180)*dist-100;
-    Object.assign(el.style,{
-      left:cx+'px', top:cy+'px',
-      background:cols[Math.floor(Math.random()*cols.length)],
-      width:(6+Math.random()*8)+'px',
-      height:(6+Math.random()*8)+'px',
-      borderRadius:Math.random()>0.5?'50%':'2px',
-      transform:`translate(${tx}px,${ty}px)`,
-      animationDuration:(1.2+Math.random()*0.8)+'s'
-    });
-    document.body.appendChild(el);
-    setTimeout(()=>el.remove(),2000);
-  }
-}
-document.querySelectorAll('.card').forEach(c=>{
-  c.addEventListener('click',e=>confetti(e.clientX,e.clientY));
 });
 
-/* ── LOAD CONFETTI ── */
-setTimeout(()=>{
-  for(let i=0;i<6;i++)
-    setTimeout(()=>confetti(120+Math.random()*(window.innerWidth-240), 60+Math.random()*80),i*250);
-},1200);
+/* ── SCROLL REVEAL ── */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const i=parseInt(e.target.dataset.i)||0;
+      setTimeout(()=>e.target.classList.add('in-view'), i*80);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.t-card').forEach(c=>io.observe(c));
 
 /* ── SCROLL TOP ── */
 window.addEventListener('scroll',()=>{
-  document.getElementById('scrollTop').classList.toggle('show',window.scrollY>300);
-});
+  document.getElementById('scrollTop').classList.toggle('show',scrollY>280);
+},{passive:true});
+
+/* ── CONFETTI BURST ── */
+function burst(cx,cy,count=28){
+  const cols=['#f0c040','#a78bfa','#60c0ff','#34d399','#fb923c','#f472b6','#fff'];
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div');
+    el.className='cf';
+    const angle=Math.random()*360,dist=60+Math.random()*120;
+    const tx=Math.cos(angle*Math.PI/180)*dist;
+    const ty=Math.sin(angle*Math.PI/180)*dist-80;
+    const sz=5+Math.random()*7;
+    el.style.cssText=`
+      left:${cx}px;top:${cy}px;
+      width:${sz}px;height:${sz}px;
+      background:${cols[i%cols.length]};
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      transform:translate(${tx}px,${ty}px);
+      animation-duration:${1+Math.random()*.7}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1800);
+  }
+}
+
+/* ── LOAD BURST ── */
+setTimeout(()=>{
+  for(let i=0;i<5;i++)
+    setTimeout(()=>burst(80+Math.random()*(innerWidth-160), 50+Math.random()*60, 16), i*220);
+},900);
 </script>
 </body>
 </html>
